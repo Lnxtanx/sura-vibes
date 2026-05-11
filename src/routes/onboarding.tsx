@@ -49,6 +49,8 @@ function Onboarding() {
     try {
       await api.post("/api/users/onboarding", { business_type_ids: Array.from(selected) });
       toast.success("All set");
+      // Refresh user data to get business types
+      await useAuth.getState().init();
       navigate({ to: "/home" });
     } catch (err: any) {
       toast.error(err?.response?.data?.message || "Failed to save");
