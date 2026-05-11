@@ -53,14 +53,22 @@ export const useAuth = create<AuthState>((set) => ({
   },
   login: async (identifier, password) => {
     const { data } = await api.post("/api/auth/login", { identifier, password });
-    tokenStorage.set(data.accessToken);
-    set({ user: null });
-    await useAuth.getState().init();
-    return useAuth.getState().user!;
+    tokenStorage.set(data.tokens?.accessToken || data.accessToken);
+    // Transform user_business_types to business_types for frontend compatibility
+    const userData = data.user || data;
+    if (userData?.user_business_types) {
+      userData.business_types = userData.user_business_types.map((bt: any) => ({
+        id: bt.business_types.id,
+        name: bt.business_types.name,
+        description: bt.business_types.description,
+      }));
+    }
+    set({ user: userData });
+    return userData;
   },
   signup: async (payload) => {
     const { data } = await api.post("/api/auth/signup", payload);
-    tokenStorage.set(data.accessToken);
+    tokenStorage.set(data.tokens?.accessToken || data.accessToken);
     // Transform user_business_types to business_types
     const userData = data.user || data;
     if (userData?.user_business_types) {
