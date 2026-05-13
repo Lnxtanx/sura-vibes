@@ -24,6 +24,9 @@ type PlayerState = {
 };
 
 async function fetchStreamUrl(id: string): Promise<string> {
+  if (id.startsWith("demo-")) {
+    return `/music/${id}.mp3`;
+  }
   const { data } = await api.get(`/api/tracks/${id}/stream`);
   return data.url || data.streamUrl || data.signedUrl || data;
 }

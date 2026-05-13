@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Music2, Sparkles, Brain, Radio, Building2, Coffee, Hotel, ShoppingBag, Flower2, Play, Heart, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePlayer } from "@/stores/player";
+import { PlayerBar } from "@/components/PlayerBar";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -21,8 +22,8 @@ type Track = { id: string; title: string; duration?: number; is_instrumental?: b
 const DEMO_TRACKS: Track[] = [
   { id: "demo-track-1", title: "Fogged Rearview", album_title: "Morning Drift", duration: 180, is_instrumental: true },
   { id: "demo-track-2", title: "Morning Window Drift", album_title: "Morning Drift", duration: 210, is_instrumental: true },
-  { id: "demo-track-3", title: "Gravel Road", album_title: "Road Trip", duration: 195, is_instrumental: true },
-  { id: "demo-track-4", title: "Seoul Spice", album_title: "Urban Vibes", duration: 165, is_instrumental: true },
+  { id: "demo-track-3", title: "Gravel Rain", album_title: "Road Trip", duration: 195, is_instrumental: true },
+  { id: "demo-track-4", title: "Seoul Spice, Bangalore Heat", album_title: "Urban Vibes", duration: 165, is_instrumental: true },
 ];
 
 
@@ -217,6 +218,31 @@ function Landing() {
                 />
               ))}
             </div>
+          </div>
+        </div>
+
+        {/* Demo Track Samples */}
+        <div className="mx-auto max-w-5xl px-6 mt-8 animate-fade-in-up delay-600">
+          <div className="flex items-center gap-2 mb-6">
+            <Sparkles className="h-5 w-5 text-primary" />
+            <h3 className="text-xl font-bold">Try Our Samples</h3>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {DEMO_TRACKS.map((track) => (
+              <button
+                key={track.id}
+                onClick={() => playTrack(track, DEMO_TRACKS)}
+                className="group flex items-center gap-3 p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-primary/50 transition-all text-left shadow-lg"
+              >
+                <div className="h-10 w-10 rounded-xl bg-primary/20 flex items-center justify-center group-hover:scale-110 transition-transform shrink-0">
+                  <Play className="h-4 w-4 text-primary fill-current" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-sm font-semibold truncate text-foreground group-hover:text-primary transition-colors">{track.title}</div>
+                  <div className="text-xs text-muted-foreground truncate">{track.album_title}</div>
+                </div>
+              </button>
+            ))}
           </div>
         </div>
       </section>
@@ -461,6 +487,7 @@ function Landing() {
           </div>
         </div>
       </footer>
+      <PlayerBar />
     </div>
   );
 }
