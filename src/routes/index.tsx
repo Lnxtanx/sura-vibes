@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Music2, Sparkles, Brain, Radio, Building2, Coffee, Hotel, ShoppingBag, Flower2, Play, Heart, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { usePlayer } from "@/stores/player";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -13,6 +14,17 @@ export const Route = createFileRoute("/")({
   }),
   component: Landing,
 });
+
+type Track = { id: string; title: string; duration?: number; is_instrumental?: boolean; album?: { id: string; title: string }; album_title?: string; bpm?: number; key?: string };
+
+// Demo tracks for landing page
+const DEMO_TRACKS: Track[] = [
+  { id: "demo-track-1", title: "Fogged Rearview", album_title: "Morning Drift", duration: 180, is_instrumental: true },
+  { id: "demo-track-2", title: "Morning Window Drift", album_title: "Morning Drift", duration: 210, is_instrumental: true },
+  { id: "demo-track-3", title: "Gravel Road", album_title: "Road Trip", duration: 195, is_instrumental: true },
+  { id: "demo-track-4", title: "Seoul Spice", album_title: "Urban Vibes", duration: 165, is_instrumental: true },
+];
+
 
 const businesses = [
   { 
@@ -91,6 +103,12 @@ const features = [
 ];
 
 function Landing() {
+  const playTrack = usePlayer((s) => s.playTrack);
+
+  const handleListenNow = () => {
+    playTrack(DEMO_TRACKS[0], DEMO_TRACKS);
+  };
+
   return (
     <div className="min-h-screen bg-background">
       {/* Nav */}
@@ -177,7 +195,11 @@ function Landing() {
                   <div className="text-xs text-muted-foreground">Restaurants • Evening • Calm Mood</div>
                 </div>
               </div>
-              <Button size="sm" className="rounded-full bg-white/10 hover:bg-white/20">
+              <Button 
+                size="sm" 
+                className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/20 hover:scale-105 transition-all"
+                onClick={handleListenNow}
+              >
                 <Play className="h-4 w-4 mr-2 fill-current" />
                 Listen Now
               </Button>

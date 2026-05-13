@@ -4,7 +4,7 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/stores/auth";
 import { TrackRow } from "@/components/TrackRow";
 import { usePlayer, type Track } from "@/stores/player";
-import { Music2, ChevronRight } from "lucide-react";
+import { Music2, ChevronRight, Play } from "lucide-react";
 
 export const Route = createFileRoute("/_authed/home")({
   head: () => ({ meta: [{ title: "Home — Sura" }] }),
@@ -13,6 +13,7 @@ export const Route = createFileRoute("/_authed/home")({
 
 type Playlist = { id: string; name: string; description?: string; track_count?: number; tracks?: Track[] };
 type Genre = { id: string; name: string };
+type Track = { id: string; title: string; duration?: number; is_instrumental?: boolean; album?: { id: string; title: string }; album_title?: string; bpm?: number; key?: string };
 
 function greeting() {
   const h = new Date().getHours();
@@ -27,6 +28,8 @@ function HomePage() {
   const [userPL, setUserPL] = useState<Playlist[]>([]);
   const [genres, setGenres] = useState<Genre[]>([]);
   const [history, setHistory] = useState<Track[]>([]);
+  const [demoTracks, setDemoTracks] = useState<Track[]>([]);
+  const playTrack = usePlayer((s) => s.playTrack);
 
   useEffect(() => {
     api.get("/api/playlists").then(({ data }) => {
@@ -39,6 +42,11 @@ function HomePage() {
     api.get("/api/history?page=1&limit=5").then(({ data }) => {
       const items = data.history || data.items || data || [];
       setHistory(items.map((h: any) => h.track || h).filter(Boolean));
+    }).catch(() => {});
+    // Fetch demo tracks for landing page
+    api.get("/api/tracks?page=1&limit=6").then(({ data }) => {
+      const tracks = data.tracks || data.items || data || [];
+      setDemoTracks(tracks);
     }).catch(() => {});
   }, []);
 
@@ -79,6 +87,49 @@ function HomePage() {
           </div>
         </Section>
       )}
+
+      {/* Demo Music Section - Always visible for new users */}
+      <Section title="Featured Demo Music">
+        <div className="bg-card border border-border rounded-2xl p-4 shadow-sm">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-lg font-semibold">Listen to samples</h3>
+            <Link
+              to="/tracks"
+              className="text-sm text-primary hover:text-primary/80 flex items-center gap-1"
+            >
+              Browse all <ChevronRight className="h-4 w-4" />
+            </Link>
+          </div>
+          {demoTracks.length > 0 ? (
+            <div className="space-y-2">
+              {demoTracks.slice(0, 4).map((t, i) => (
+                <div
+                  key={t.id}
+                  onClick={() => playTrack(t, demoTracks)}
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-secondary cursor-pointer transition-colors group"
+                >
+                  <button
+                    className="w-8 h-8 flex items-center justify-center rounded-full bg-primary text-primary-foreground group-hover:scale-110 transition-transform"
+                  >
+                    <Play className="h-3.5 w-3.5 fill-current ml-0.5" />
+                  </button>
+                  <div className="flex-1 min-w-0">
+                    <div className="font-medium text-sm">{t.title}</div>
+                    <div className="text-xs text-muted-foreground">
+                      {t.album?.title || t.album_title || "Track"} {t.is_instrumental ? " · Instrumental" : ""}
+                    </div>
+                  </div>
+                  <div className="text-xs text-muted-foreground tabular-nums w-12 text-right">
+                    {t.duration ? `${Math.floor(t.duration / 60)}:${String(t.duration % 60).padStart(2, "0")}` : "—"}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="py-8 text-center text-muted-foreground">Loading demo tracks...</div>
+          )}
+        </div>
+      </Section>
 
       {userPL.length > 0 && (
         <Section title="Your Playlists">
