@@ -125,3 +125,45 @@
     -webkit-font-smoothing: antialiased;
   }
 }
+
+@keyframes music-bar-bounce {
+  0%, 100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-music-bar {
+  animation: music-bar-bounce 1.2s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+@keyframes wave-move-slow {
+  0%, 100% { transform: translateX(0) scaleY(1); }
+  50% { transform: translateX(-4%) scaleY(1.08); }
+}
+@keyframes wave-move-medium {
+  0%, 100% { transform: translateX(0) scaleY(1); }
+  50% { transform: translateX(3%) scaleY(0.92); }
+}
+@keyframes wave-move-fast {
+  0%, 100% { transform: translateX(0) scaleY(1); }
+  50% { transform: translateX(-6%) scaleY(1.12); }
+}
+
+.animate-wave-slow {
+  animation: wave-move-slow 15s ease-in-out infinite;
+  transform-origin: center;
+}
+.animate-wave-medium {
+  animation: wave-move-medium 10s ease-in-out infinite;
+  transform-origin: center;
+}
+.animate-wave-fast {
+  animation: wave-move-fast 7s ease-in-out infinite;
+  transform-origin: center;
+}
+
+

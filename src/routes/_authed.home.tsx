@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { useAuth } from "@/stores/auth";
 import { TrackRow } from "@/components/TrackRow";
-import { usePlayer, type Track } from "@/stores/player";
+import { usePlayer } from "@/stores/player";
 import { Music2, ChevronRight, Play } from "lucide-react";
 
 export const Route = createFileRoute("/_authed/home")({
