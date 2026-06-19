@@ -154,12 +154,12 @@ function Landing() {
           {/* Badge */}
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-lg border border-white/20 text-sm font-medium text-foreground mb-8 animate-fade-in-up">
             <Brain className="h-4 w-4 text-primary animate-pulse" />
-            <span>Neuroscience-Backed Ambient Music for Business</span>
+            <span className="font-bold">Neuroscience-Backed Ambient Music for Business</span>
           </div>
           
           {/* Title */}
-          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight max-w-5xl mx-auto leading-[1.15] mb-6 animate-fade-in-up delay-100">
-            Turn Sound Into a<br />
+          <h1 className="text-3xl sm:text-5xl md:text-7xl font-extrabold tracking-tight max-w-5xl mx-auto leading-[1.15] mb-6 animate-fade-in-up delay-100">
+            Turn Sound Into a <br className="hidden md:block" />
             <span className="bg-gradient-to-r from-primary via-primary/80 to-purple-400 bg-clip-text text-transparent drop-shadow-xl">
               Business Advantage
             </span>
