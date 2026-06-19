@@ -158,11 +158,9 @@ function Landing() {
           </div>
           
           {/* Title */}
-          <h1 className="text-3xl sm:text-5xl md:text-7xl font-extrabold tracking-tight max-w-5xl mx-auto leading-[1.15] mb-6 animate-fade-in-up delay-100">
-            Turn Sound Into a <br className="hidden md:block" />
-            <span className="bg-gradient-to-r from-primary via-primary/80 to-purple-400 bg-clip-text text-transparent drop-shadow-xl">
-              Business Advantage
-            </span>
+          <h1 className="text-3xl sm:text-5xl md:text-7xl font-extrabold tracking-tight max-w-6xl mx-auto leading-[1.15] mb-6 animate-fade-in-up delay-100 text-zinc-900">
+            Neuroscience-Backed Music <br className="hidden md:block" />
+            for Business Advantage
           </h1>
           
           {/* Benefits Bullet points */}
