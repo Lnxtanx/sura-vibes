@@ -158,7 +158,7 @@ function Landing() {
           </div>
           
           {/* Title */}
-          <h1 className="text-3xl sm:text-5xl md:text-7xl font-extrabold tracking-tight max-w-6xl mx-auto leading-[1.15] mb-6 animate-fade-in-up delay-100 text-zinc-900">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight max-w-5xl mx-auto leading-[1.15] mb-6 animate-fade-in-up delay-100 text-zinc-900">
             Neuroscience backed ambient music <br className="hidden md:block" />
             to drive better customer experience
           </h1>
