@@ -12,9 +12,9 @@ import { PlayerBar } from "@/components/PlayerBar";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Sura — Neuroscience-Backed Ambient Music for Business" },
+      { title: "Sura — Neuroscience backed ambient music to drive better customer experience" },
       { name: "description", content: "Sura combines consumer behaviour science, neuroscience research, original music IP, and AI-assisted composition to create soundscapes engineered for real-world business outcomes." },
-      { property: "og:title", content: "Sura — Turn Sound Into a Business Advantage" },
+      { property: "og:title", content: "Sura — Neuroscience backed ambient music to drive better customer experience" },
       { property: "og:description", content: "Neuroscience-backed ambient music for restaurants, cafés, hotels, retailers, and workspaces." },
     ],
   }),
@@ -159,8 +159,8 @@ function Landing() {
           
           {/* Title */}
           <h1 className="text-3xl sm:text-5xl md:text-7xl font-extrabold tracking-tight max-w-6xl mx-auto leading-[1.15] mb-6 animate-fade-in-up delay-100 text-zinc-900">
-            Neuroscience-Backed Music <br className="hidden md:block" />
-            for Business Advantage
+            Neuroscience backed ambient music <br className="hidden md:block" />
+            to drive better customer experience
           </h1>
           
           {/* Benefits Bullet points */}
