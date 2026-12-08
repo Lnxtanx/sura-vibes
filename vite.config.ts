@@ -21,6 +21,14 @@ export default defineConfig({
   },
   build: {
     outDir: 'dist',
-    sourcemap: true,
+    sourcemap: false,
+    chunkSizeWarningLimit: 800,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-tanstack': ['@tanstack/react-router', '@tanstack/react-query'],
+        },
+      },
+    },
   },
 });
